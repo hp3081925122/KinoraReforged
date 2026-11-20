@@ -1,7 +1,6 @@
 package com.kinorareforged.client;
 
 import com.kinorareforged.KinoraReforged;
-import com.kinorareforged.ModItems;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -17,9 +16,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 public final class MantydHelmetModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(KinoraReforged.id("modelmantydhelmet"), "main");
@@ -37,8 +35,8 @@ public final class MantydHelmetModel {
         event.registerLayerDefinition(LAYER_LOCATION, MantydHelmetModel::createBodyLayer);
     }
 
-    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(new IClientItemExtensions() {
+    public static IClientItemExtensions createClientExtensions() {
+        return new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
                 ModelPart head = Minecraft.getInstance().getEntityModels().bakeLayer(LAYER_LOCATION).getChild("head");
@@ -55,7 +53,7 @@ public final class MantydHelmetModel {
                 model.young = living.isBaby();
                 return model;
             }
-        }, ModItems.MANTYD_HELMET.get());
+        };
     }
 
     private static ModelPart empty() {

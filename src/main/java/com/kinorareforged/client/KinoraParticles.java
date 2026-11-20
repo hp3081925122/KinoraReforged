@@ -12,7 +12,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -55,6 +55,7 @@ public final class KinoraParticles {
             this.xd = 0.0D;
             this.yd = 0.0D;
             this.zd = 0.0D;
+            setBoundingBox(new AABB(x, y, z, x, y, z).inflate(this.size + 1.0D));
             if (mode == Mode.WARN) {
                 setSprite(sprites.get(0, 1));
             } else {
@@ -126,7 +127,7 @@ public final class KinoraParticles {
         }
 
         private void vertex(VertexConsumer buffer, Vector3f pos, float u, float v, float alpha, int light) {
-            buffer.addVertex(pos.x(), pos.y(), pos.z()).setUv(u, v).setColor(rCol, gCol, bCol, alpha).setLight(light);
+            buffer.vertex(pos.x(), pos.y(), pos.z()).uv(u, v).color(rCol, gCol, bCol, alpha).uv2(light).endVertex();
         }
 
         @Override
@@ -140,7 +141,7 @@ public final class KinoraParticles {
         }
 
         @Override
-        public AABB getRenderBoundingBox(float partialTicks) {
+        public AABB getBoundingBox() {
             return new AABB(x, y, z, x, y, z).inflate(size + 1.0D);
         }
     }

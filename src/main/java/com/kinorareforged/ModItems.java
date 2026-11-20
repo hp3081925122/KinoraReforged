@@ -1,60 +1,99 @@
 package com.kinorareforged;
 
 import java.util.List;
-import java.util.Map;
-import net.minecraft.core.registries.Registries;
+import java.util.function.Consumer;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class ModItems {
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(KinoraReforged.MOD_ID);
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, KinoraReforged.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, KinoraReforged.MOD_ID);
 
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MANTYD_HELMET_MATERIAL = ARMOR_MATERIALS.register("mantydhelmet", () -> new ArmorMaterial(
-            Map.of(ArmorItem.Type.HELMET, 4),
-            15,
-            SoundEvents.ARMOR_EQUIP_TURTLE,
-            () -> Ingredient.EMPTY,
-            List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(KinoraReforged.MOD_ID, "mantydhelmet"))),
-            2.0F,
-            0.1F));
+    public static final ArmorMaterial MANTYD_HELMET_MATERIAL = new ArmorMaterial() {
+        @Override
+        public int getDurabilityForType(ArmorItem.Type type) {
+            return 0;
+        }
 
-    public static final DeferredHolder<Item, AncestralBagItem> ANCESTRAL_BAG = ITEMS.register("ancestral_bag", () -> new AncestralBagItem(epicStackProperties()));
-    public static final DeferredHolder<Item, MantydFluteItem> MANTYD_FLUTE = ITEMS.register("mantyd_flute", () -> new MantydFluteItem(epicStackProperties()));
-    public static final DeferredHolder<Item, MantydMedicineItem> MANTYD_MEDICINE = ITEMS.register("mantyd_medicine", () -> new MantydMedicineItem(epicStackProperties()));
-    public static final DeferredHolder<Item, PlantationRuneItem> PLANTATION_RUNE = ITEMS.register("plantation_rune", () -> new PlantationRuneItem(epicStackProperties()));
-    public static final DeferredHolder<Item, MantydScytheItem> MANTYD_SCYTHE = ITEMS.register("mantyd_scythe", () -> new MantydScytheItem());
-    public static final DeferredHolder<Item, MantydHelmetItem> MANTYD_HELMET = ITEMS.register("mantydhelmet_helmet", () -> new MantydHelmetItem(MANTYD_HELMET_MATERIAL));
-    public static final DeferredHolder<Item, Item> BOSS_MANTYD_SPAWN_EGG = ITEMS.register("boss_mantyd_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.BOSS_MANTYD, -3980848, -12469716, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MANTYD_BLOOM_SPAWN_EGG = ITEMS.register("mantyd_bloom_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MANTYD_BLOOM, -26374, -9728, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MANTYD_BOSS_SPAWN_SPAWN_EGG = ITEMS.register("mantyd_boss_spawn_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MANTYD_BOSS_SPAWN, -2265900, -13921492, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MANTYDBOSSDEAD_SPAWN_EGG = ITEMS.register("mantydbossdead_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MANTYDBOSSDEAD, -2265900, -13921492, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MANTYDBOSSSITING_SPAWN_EGG = ITEMS.register("mantydbosssiting_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MANTYDBOSSSITING, -2265900, -13921492, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MANTYD_BOSS_ECHO_SPAWN_EGG = ITEMS.register("mantydboss_echo_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MANTYD_BOSS_ECHO, -13882172, -12613889, new Item.Properties()));
-    public static final DeferredHolder<Item, Item> MANTYDBOSSSITINGTWO_SPAWN_EGG = ITEMS.register("mantydbosssitingtwo_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.MANTYDBOSSSITINGTWO, -2265900, -13921492, new Item.Properties()));
+        @Override
+        public int getDefenseForType(ArmorItem.Type type) {
+            return type == ArmorItem.Type.HELMET ? 4 : 0;
+        }
+
+        @Override
+        public int getEnchantmentValue() {
+            return 15;
+        }
+
+        @Override
+        public SoundEvent getEquipSound() {
+            return SoundEvents.ARMOR_EQUIP_TURTLE;
+        }
+
+        @Override
+        public Ingredient getRepairIngredient() {
+            return Ingredient.EMPTY;
+        }
+
+        @Override
+        public String getName() {
+            return KinoraReforged.MOD_ID + ":mantydhelmet";
+        }
+
+        @Override
+        public float getToughness() {
+            return 2.0F;
+        }
+
+        @Override
+        public float getKnockbackResistance() {
+            return 0.1F;
+        }
+    };
+
+    public static final RegistryObject<AncestralBagItem> ANCESTRAL_BAG = ITEMS.register("ancestral_bag", () -> new AncestralBagItem(epicStackProperties()));
+    public static final RegistryObject<MantydFluteItem> MANTYD_FLUTE = ITEMS.register("mantyd_flute", () -> new MantydFluteItem(epicStackProperties()));
+    public static final RegistryObject<MantydMedicineItem> MANTYD_MEDICINE = ITEMS.register("mantyd_medicine", () -> new MantydMedicineItem(epicStackProperties()));
+    public static final RegistryObject<PlantationRuneItem> PLANTATION_RUNE = ITEMS.register("plantation_rune", () -> new PlantationRuneItem(epicStackProperties()));
+    public static final RegistryObject<MantydScytheItem> MANTYD_SCYTHE = ITEMS.register("mantyd_scythe", MantydScytheItem::new);
+    public static final RegistryObject<MantydHelmetItem> MANTYD_HELMET = ITEMS.register("mantydhelmet_helmet", () -> new MantydHelmetItem(MANTYD_HELMET_MATERIAL));
+    public static final RegistryObject<Item> BOSS_MANTYD_SPAWN_EGG = ITEMS.register("boss_mantyd_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.BOSS_MANTYD, -3980848, -12469716, new Item.Properties()));
+    public static final RegistryObject<Item> MANTYD_BLOOM_SPAWN_EGG = ITEMS.register("mantyd_bloom_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MANTYD_BLOOM, -26374, -9728, new Item.Properties()));
+    public static final RegistryObject<Item> MANTYD_BOSS_SPAWN_SPAWN_EGG = ITEMS.register("mantyd_boss_spawn_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MANTYD_BOSS_SPAWN, -2265900, -13921492, new Item.Properties()));
+    public static final RegistryObject<Item> MANTYDBOSSDEAD_SPAWN_EGG = ITEMS.register("mantydbossdead_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MANTYDBOSSDEAD, -2265900, -13921492, new Item.Properties()));
+    public static final RegistryObject<Item> MANTYDBOSSSITING_SPAWN_EGG = ITEMS.register("mantydbosssiting_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MANTYDBOSSSITING, -2265900, -13921492, new Item.Properties()));
+    public static final RegistryObject<Item> MANTYD_BOSS_ECHO_SPAWN_EGG = ITEMS.register("mantydboss_echo_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MANTYD_BOSS_ECHO, -13882172, -12613889, new Item.Properties()));
+    public static final RegistryObject<Item> MANTYDBOSSSITINGTWO_SPAWN_EGG = ITEMS.register("mantydbosssitingtwo_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MANTYDBOSSSITINGTWO, -2265900, -13921492, new Item.Properties()));
 
     private static Item.Properties epicStackProperties() {
         return new Item.Properties().stacksTo(64).rarity(Rarity.EPIC);
@@ -69,8 +108,8 @@ public final class ModItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            super.appendHoverText(stack, context, lines, flag);
+        public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+            super.appendHoverText(stack, level, lines, flag);
             for (String key : descriptionKeys) {
                 lines.add(Component.translatable(key));
             }
@@ -86,7 +125,7 @@ public final class ModItems {
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (level.isClientSide) {
-                com.kinorareforged.client.KinoraClientEffects.displayItemActivation(new ItemStack(this));
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.kinorareforged.client.KinoraClientEffects.displayItemActivation(new ItemStack(this)));
             }
             if (!level.isClientSide && stack.is(this)) {
                 stack.shrink(1);
@@ -139,8 +178,8 @@ public final class ModItems {
             }
             player.getCooldowns().addCooldown(this, 2000);
             if (!level.isClientSide) {
-                level.playSound(null, player.blockPosition(), ModSounds.MANTYD_FLUTE_SOUND.get(), net.minecraft.sounds.SoundSource.NEUTRAL, 1.0F, 1.0F);
-                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 80, 2, false, false));
+                level.playSound(null, player.blockPosition(), ModSounds.MANTYD_FLUTE_SOUND.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2, false, false));
                 player.getPersistentData().putInt("KinoraFluteTicks", 80);
                 player.getPersistentData().putString("KinoraFluteDimension", player.level().dimension().location().toString());
             }
@@ -162,7 +201,17 @@ public final class ModItems {
 
     public static final class MantydScytheItem extends SwordItem {
         private MantydScytheItem() {
-            super(new MantydScytheTier(), new Item.Properties().stacksTo(1).fireResistant().component(net.minecraft.core.component.DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(false)).attributes(SwordItem.createAttributes(new MantydScytheTier(), 3, -2.6F)));
+            super(new MantydScytheTier(), 3, -2.6F, new Item.Properties().stacksTo(1).fireResistant());
+        }
+
+        @Override
+        public boolean isDamageable(ItemStack stack) {
+            return false;
+        }
+
+        @Override
+        public boolean isRepairable(ItemStack stack) {
+            return false;
         }
 
         @Override
@@ -178,27 +227,37 @@ public final class ModItems {
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            super.appendHoverText(stack, context, lines, flag);
-            lines.add(Component.translatable("item.kinora_reforged.mantyd_scythe.wave").withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
-            lines.add(Component.translatable("item.kinora_reforged.mantyd_scythe.combo", KinoraConfig.SCYTHE_COMBO_COOLDOWN.get() / 20.0D).withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE));
+        public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+            super.appendHoverText(stack, level, lines, flag);
+            lines.add(Component.translatable("item.kinora_reforged.mantyd_scythe.wave").withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(Component.translatable("item.kinora_reforged.mantyd_scythe.combo", KinoraConfig.SCYTHE_COMBO_COOLDOWN.get() / 20.0D).withStyle(ChatFormatting.LIGHT_PURPLE));
         }
     }
 
     public static final class MantydHelmetItem extends ArmorItem {
-        private MantydHelmetItem(DeferredHolder<ArmorMaterial, ArmorMaterial> material) {
+        private MantydHelmetItem(ArmorMaterial material) {
             super(material, Type.HELMET, new Item.Properties().stacksTo(1).fireResistant());
         }
 
         @Override
-        public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            super.appendHoverText(stack, context, lines, flag);
+        public boolean isDamageable(ItemStack stack) {
+            return false;
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+            super.appendHoverText(stack, level, lines, flag);
             lines.add(Component.translatable("item.kinora_reforged.mantydhelmet_helmet.description"));
         }
 
         @Override
-        public ResourceLocation getArmorTexture(ItemStack stack, net.minecraft.world.entity.Entity entity, net.minecraft.world.entity.EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
-            return ResourceLocation.fromNamespaceAndPath(KinoraReforged.MOD_ID, "textures/entities/mantydhelmettexture.png");
+        public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
+            return KinoraReforged.MOD_ID + ":textures/entities/mantydhelmettexture.png";
+        }
+
+        @Override
+        public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+            consumer.accept(com.kinorareforged.client.MantydHelmetModel.createClientExtensions());
         }
     }
 
@@ -219,8 +278,8 @@ public final class ModItems {
         }
 
         @Override
-        public TagKey<Block> getIncorrectBlocksForDrops() {
-            return BlockTags.INCORRECT_FOR_STONE_TOOL;
+        public int getLevel() {
+            return 1;
         }
 
         @Override

@@ -1,20 +1,20 @@
 package com.kinorareforged;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 public final class KinoraConfig {
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.DoubleValue BOSS_MAX_HEALTH;
-    public static final ModConfigSpec.DoubleValue BOSS_ATTACK_DAMAGE;
-    public static final ModConfigSpec.DoubleValue BOSS_KNOCKBACK_RESISTANCE;
-    public static final ModConfigSpec.DoubleValue BOSS_MOVEMENT_SPEED;
-    public static final ModConfigSpec.DoubleValue SCYTHE_WAVE_DAMAGE_RATIO;
-    public static final ModConfigSpec.DoubleValue SCYTHE_COMBO_BASE_DAMAGE;
-    public static final ModConfigSpec.DoubleValue SCYTHE_COMBO_ATTACK_RATIO;
-    public static final ModConfigSpec.IntValue SCYTHE_COMBO_COOLDOWN;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.DoubleValue BOSS_MAX_HEALTH;
+    public static final ForgeConfigSpec.DoubleValue BOSS_ATTACK_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue BOSS_KNOCKBACK_RESISTANCE;
+    public static final ForgeConfigSpec.DoubleValue BOSS_MOVEMENT_SPEED;
+    public static final ForgeConfigSpec.DoubleValue SCYTHE_WAVE_DAMAGE_RATIO;
+    public static final ForgeConfigSpec.DoubleValue SCYTHE_COMBO_BASE_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue SCYTHE_COMBO_ATTACK_RATIO;
+    public static final ForgeConfigSpec.IntValue SCYTHE_COMBO_COOLDOWN;
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         BOSS_MAX_HEALTH = builder.comment("Kinora 最大生命值 / Kinora maximum health").defineInRange("bossMaxHealth", 400.0D, 1.0D, 1000000.0D);
         BOSS_ATTACK_DAMAGE = builder.comment("Kinora 技能伤害基数，原版技能伤害按 40 缩放 / Kinora skill damage base, original skill damage scales from 40").defineInRange("bossAttackDamage", 40.0D, 0.0D, 1000000.0D);
         BOSS_KNOCKBACK_RESISTANCE = builder.comment("Kinora 击退抗性 / Kinora knockback resistance").defineInRange("bossKnockbackResistance", 1.0D, 0.0D, 1.0D);

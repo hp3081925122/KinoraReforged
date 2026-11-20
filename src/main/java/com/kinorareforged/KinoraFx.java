@@ -4,7 +4,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraftforge.network.PacketDistributor;
 
 public final class KinoraFx {
     public static void slash(ServerLevel level, Vec3 pos, float yaw, float tilt, float size, int life) {
@@ -40,7 +40,9 @@ public final class KinoraFx {
     }
 
     public static void shake(ServerLevel level, Entity source, double radius, float strength, int duration) {
-        PacketDistributor.sendToPlayersNear(level, null, source.getX(), source.getY(), source.getZ(), radius, new KinoraNetwork.ShakePayload(strength, duration));
+        KinoraNetwork.CHANNEL.send(
+                PacketDistributor.NEAR.with(() -> new PacketDistributor.TargetPoint(source.getX(), source.getY(), source.getZ(), radius, level.dimension())),
+                new KinoraNetwork.ShakePacket(strength, duration));
     }
 
     public static boolean isFriendly(Entity owner, Entity entity) {

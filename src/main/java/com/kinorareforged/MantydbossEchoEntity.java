@@ -1,7 +1,7 @@
 package com.kinorareforged;
 
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -61,7 +61,7 @@ public final class MantydbossEchoEntity extends KinoraGeoPathfinder {
             for (Mob target : level().getEntitiesOfClass(Mob.class, new AABB(position(), position()).inflate(10.0D), mob -> mob != this)) {
                 target.hurt(damageSources().mobAttack(this), damage);
             }
-            level().playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 2.0F, 0.6F);
+            level().playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.NEUTRAL, 2.0F, 0.6F);
             if (level() instanceof net.minecraft.server.level.ServerLevel server) {
                 net.minecraft.world.phys.Vec3 center = position().add(0.0D, 1.2D, 0.0D);
                 for (int i = 0; i < 4; i++) {

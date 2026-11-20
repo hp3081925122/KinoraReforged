@@ -2,12 +2,16 @@ package com.kinorareforged;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.event.TickEvent;
 
 public final class KinoraPlayerEvents {
-    public static void playerTick(PlayerTickEvent.Post event) {
-        Player player = event.getEntity();
+    public static void playerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Player player = event.player;
         if (player.level().isClientSide || !player.getPersistentData().contains("KinoraFluteTicks")) {
             return;
         }
@@ -29,7 +33,7 @@ public final class KinoraPlayerEvents {
         if (!player.isAlive()) {
             return;
         }
-        MantydbossEchoEntity echo = ModEntities.MANTYD_BOSS_ECHO.get().spawn(server, BlockPos.containing(player.getX(), player.getY(), player.getZ()), net.minecraft.world.entity.MobSpawnType.MOB_SUMMONED);
+        MantydbossEchoEntity echo = ModEntities.MANTYD_BOSS_ECHO.get().spawn(server, BlockPos.containing(player.getX(), player.getY(), player.getZ()), MobSpawnType.MOB_SUMMONED);
         if (echo != null) {
             float yaw = player.getYRot() + 5.0F;
             echo.setYRot(yaw);

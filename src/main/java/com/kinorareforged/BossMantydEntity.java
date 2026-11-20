@@ -1,7 +1,7 @@
 package com.kinorareforged;
 
-import software.bernie.geckolib.animation.AnimationState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 
 import java.util.EnumSet;
 import java.util.Locale;
@@ -89,13 +89,13 @@ public final class BossMantydEntity extends KinoraGeoMonster {
     }
 
     @Override
-    public boolean canChangeDimensions(Level oldLevel, Level newLevel) {
+    public boolean canChangeDimensions() {
         return false;
     }
 
     @Override
-    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, DamageSource source, boolean recentlyHit) {
-        super.dropCustomDeathLoot(level, source, recentlyHit);
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, recentlyHit);
         spawnAtLocation(new net.minecraft.world.item.ItemStack(ModItems.ANCESTRAL_BAG.get()));
     }
 
@@ -360,7 +360,7 @@ public final class BossMantydEntity extends KinoraGeoMonster {
 
     private void areaDamage(double radius, double originalDamage, boolean sweep, float pitch) {
         Vec3 center = position();
-        net.minecraft.sounds.SoundEvent sound = sweep ? net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP : net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value();
+        net.minecraft.sounds.SoundEvent sound = sweep ? net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP : net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE;
         level().playSound(null, blockPosition(), sound, SoundSource.NEUTRAL, 1.5F, pitch);
         for (Player target : level().getEntitiesOfClass(Player.class, new AABB(center, center).inflate(radius))) {
             target.hurt(damageSources().mobAttack(this), skillDamage(originalDamage));

@@ -4,8 +4,8 @@ import com.kinorareforged.KinoraClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.event.TickEvent;
 
 public final class KinoraCameraShake {
     private static final RandomSource RANDOM = RandomSource.create();
@@ -25,7 +25,10 @@ public final class KinoraCameraShake {
         }
     }
 
-    public static void clientTick(ClientTickEvent.Post event) {
+    public static void clientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
         if (remaining > 0 && !Minecraft.getInstance().isPaused()) {
             remaining--;
         }

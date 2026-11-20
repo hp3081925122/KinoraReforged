@@ -1,12 +1,14 @@
 package com.kinorareforged;
 
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
@@ -32,19 +34,19 @@ public final class ScytheWaveEntity extends Projectile {
         }
         ScytheWaveEntity wave = new ScytheWaveEntity(ModEntities.SCYTHE_WAVE.get(), level);
         wave.setOwner(player);
-        wave.damage = (float) Math.max(0.0D, player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) * KinoraConfig.SCYTHE_WAVE_DAMAGE_RATIO.get());
+        wave.damage = (float) Math.max(0.0D, player.getAttributeValue(Attributes.ATTACK_DAMAGE) * KinoraConfig.SCYTHE_WAVE_DAMAGE_RATIO.get());
         wave.ignoredEntity = ignored == null ? -1 : ignored.getId();
         Vec3 look = player.getLookAngle();
         Vec3 start = player.getEyePosition().subtract(0.0D, 0.35D, 0.0D).add(look.scale(0.8D));
         wave.moveTo(start.x, start.y, start.z, player.getYRot(), player.getXRot());
         wave.setDeltaMovement(look.scale(1.15D));
         level.addFreshEntity(wave);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.3F);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), net.minecraft.sounds.SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.5F, 1.6F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 1.3F);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 0.5F, 1.6F);
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    protected void defineSynchedData() {
     }
 
     @Override

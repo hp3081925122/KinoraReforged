@@ -1,24 +1,24 @@
 package com.kinorareforged;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class ModEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, KinoraReforged.MOD_ID);
-    public static final DeferredHolder<EntityType<?>, EntityType<BossMantydEntity>> BOSS_MANTYD = ENTITIES.register("boss_mantyd", () -> EntityType.Builder.of(BossMantydEntity::new, MobCategory.MONSTER).sized(1.0F, 2.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:boss_mantyd"));
-    public static final DeferredHolder<EntityType<?>, EntityType<PetalProjectileEntity>> PETAL_PROJECTILE = ENTITIES.register("petal_projectile", () -> EntityType.Builder.<PetalProjectileEntity>of(PetalProjectileEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).updateInterval(1).build("kinora_reforged:petal_projectile"));
-    public static final DeferredHolder<EntityType<?>, EntityType<ScytheWaveEntity>> SCYTHE_WAVE = ENTITIES.register("scythe_wave", () -> EntityType.Builder.<ScytheWaveEntity>of(ScytheWaveEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).noSave().clientTrackingRange(64).updateInterval(1).build("kinora_reforged:scythe_wave"));
-    public static final DeferredHolder<EntityType<?>, EntityType<MantydBloomEntity>> MANTYD_BLOOM = ENTITIES.register("mantyd_bloom", () -> EntityType.Builder.of(MantydBloomEntity::new, MobCategory.CREATURE).sized(1.0F, 0.8F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantyd_bloom"));
-    public static final DeferredHolder<EntityType<?>, EntityType<MantydBossSpawnEntity>> MANTYD_BOSS_SPAWN = ENTITIES.register("mantyd_boss_spawn", () -> EntityType.Builder.of(MantydBossSpawnEntity::new, MobCategory.AMBIENT).fireImmune().sized(1.0F, 2.5F).clientTrackingRange(32).updateInterval(3).build("kinora_reforged:mantyd_boss_spawn"));
-    public static final DeferredHolder<EntityType<?>, EntityType<MantydbossdeadEntity>> MANTYDBOSSDEAD = ENTITIES.register("mantydbossdead", () -> EntityType.Builder.of(MantydbossdeadEntity::new, MobCategory.AMBIENT).fireImmune().sized(1.8F, 0.5F).clientTrackingRange(32).updateInterval(3).build("kinora_reforged:mantydbossdead"));
-    public static final DeferredHolder<EntityType<?>, EntityType<MantydbosssitingEntity>> MANTYDBOSSSITING = ENTITIES.register("mantydbosssiting", () -> EntityType.Builder.of(MantydbosssitingEntity::new, MobCategory.AMBIENT).fireImmune().sized(2.5F, 0.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantydbosssiting"));
-    public static final DeferredHolder<EntityType<?>, EntityType<MantydbossEchoEntity>> MANTYD_BOSS_ECHO = ENTITIES.register("mantydboss_echo", () -> EntityType.Builder.of(MantydbossEchoEntity::new, MobCategory.AMBIENT).fireImmune().sized(1.0F, 2.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantydboss_echo"));
-    public static final DeferredHolder<EntityType<?>, EntityType<MantydbosssitingtwoEntity>> MANTYDBOSSSITINGTWO = ENTITIES.register("mantydbosssitingtwo", () -> EntityType.Builder.of(MantydbosssitingtwoEntity::new, MobCategory.AMBIENT).fireImmune().sized(2.5F, 0.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantydbosssitingtwo"));
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, KinoraReforged.MOD_ID);
+    public static final RegistryObject<EntityType<BossMantydEntity>> BOSS_MANTYD = ENTITIES.register("boss_mantyd", () -> EntityType.Builder.of(BossMantydEntity::new, MobCategory.MONSTER).sized(1.0F, 2.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:boss_mantyd"));
+    public static final RegistryObject<EntityType<PetalProjectileEntity>> PETAL_PROJECTILE = ENTITIES.register("petal_projectile", () -> EntityType.Builder.<PetalProjectileEntity>of(PetalProjectileEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(64).updateInterval(1).build("kinora_reforged:petal_projectile"));
+    public static final RegistryObject<EntityType<ScytheWaveEntity>> SCYTHE_WAVE = ENTITIES.register("scythe_wave", () -> EntityType.Builder.<ScytheWaveEntity>of(ScytheWaveEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).noSave().clientTrackingRange(64).updateInterval(1).build("kinora_reforged:scythe_wave"));
+    public static final RegistryObject<EntityType<MantydBloomEntity>> MANTYD_BLOOM = ENTITIES.register("mantyd_bloom", () -> EntityType.Builder.of(MantydBloomEntity::new, MobCategory.CREATURE).sized(1.0F, 0.8F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantyd_bloom"));
+    public static final RegistryObject<EntityType<MantydBossSpawnEntity>> MANTYD_BOSS_SPAWN = ENTITIES.register("mantyd_boss_spawn", () -> EntityType.Builder.of(MantydBossSpawnEntity::new, MobCategory.AMBIENT).fireImmune().sized(1.0F, 2.5F).clientTrackingRange(32).updateInterval(3).build("kinora_reforged:mantyd_boss_spawn"));
+    public static final RegistryObject<EntityType<MantydbossdeadEntity>> MANTYDBOSSDEAD = ENTITIES.register("mantydbossdead", () -> EntityType.Builder.of(MantydbossdeadEntity::new, MobCategory.AMBIENT).fireImmune().sized(1.8F, 0.5F).clientTrackingRange(32).updateInterval(3).build("kinora_reforged:mantydbossdead"));
+    public static final RegistryObject<EntityType<MantydbosssitingEntity>> MANTYDBOSSSITING = ENTITIES.register("mantydbosssiting", () -> EntityType.Builder.of(MantydbosssitingEntity::new, MobCategory.AMBIENT).fireImmune().sized(2.5F, 0.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantydbosssiting"));
+    public static final RegistryObject<EntityType<MantydbossEchoEntity>> MANTYD_BOSS_ECHO = ENTITIES.register("mantydboss_echo", () -> EntityType.Builder.of(MantydbossEchoEntity::new, MobCategory.AMBIENT).fireImmune().sized(1.0F, 2.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantydboss_echo"));
+    public static final RegistryObject<EntityType<MantydbosssitingtwoEntity>> MANTYDBOSSSITINGTWO = ENTITIES.register("mantydbosssitingtwo", () -> EntityType.Builder.of(MantydbosssitingtwoEntity::new, MobCategory.AMBIENT).fireImmune().sized(2.5F, 0.5F).clientTrackingRange(64).updateInterval(3).build("kinora_reforged:mantydbosssitingtwo"));
 
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);

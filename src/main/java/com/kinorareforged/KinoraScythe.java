@@ -5,13 +5,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
 
 public final class KinoraScythe {
     private static final String COMBO = "KinoraScytheCombo";
@@ -28,8 +29,11 @@ public final class KinoraScythe {
         player.getCooldowns().addCooldown(ModItems.MANTYD_SCYTHE.get(), KinoraConfig.SCYTHE_COMBO_COOLDOWN.get());
     }
 
-    public static void playerTick(PlayerTickEvent.Post event) {
-        Player player = event.getEntity();
+    public static void playerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Player player = event.player;
         if (player.level().isClientSide || !player.getPersistentData().contains(COMBO)) {
             return;
         }
@@ -94,7 +98,7 @@ public final class KinoraScythe {
         }
     }
 
-    private static boolean tryWave(Player player, net.minecraft.world.entity.Entity ignored) {
+    private static boolean tryWave(Player player, Entity ignored) {
         long now = player.level().getGameTime();
         long last = player.getPersistentData().getLong(WAVE);
         long delay = Math.max(1L, (long) (player.getCurrentItemAttackStrengthDelay() * 0.9F));
