@@ -36,8 +36,6 @@ public final class KinoraReforged {
             modBus.addListener(com.kinorareforged.client.MantydHelmetModel::registerLayers);
             modBus.addListener(com.kinorareforged.client.MantydHelmetModel::registerClientExtensions);
             modBus.addListener(com.kinorareforged.client.KinoraParticles::register);
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.kinorareforged.client.KinoraCameraShake::clientTick);
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.kinorareforged.client.KinoraCameraShake::computeAngles);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.kinorareforged.client.KinoraScytheClient::onAttackKey);
         }
     }

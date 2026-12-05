@@ -85,7 +85,7 @@ public final class KinoraRenderers {
         private final Identifier texture;
         private GlowLayer(GeoRenderer<T, Void, KinoraRenderState> renderer, Identifier texture) { super(renderer); this.texture = texture; }
         @Override public void submitRenderTask(RenderPassInfo<KinoraRenderState> pass, SubmitNodeCollector collector) {
-            getRenderer().submitRenderTasks(pass, collector.order(1), RenderTypes.eyes(texture));
+            getRenderer().submitRenderTasks(pass, collector.order(1), org.hp.hpslib.render.vfx.HpsVfxRenderTypes.legacyEyes(texture));
         }
     }
 
