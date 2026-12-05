@@ -36,8 +36,6 @@ public final class KinoraReforged {
             modBus.addListener(com.kinorareforged.client.KinoraReforgedClient::onClientSetup);
             modBus.addListener(com.kinorareforged.client.MantydHelmetModel::registerLayers);
             modBus.addListener(com.kinorareforged.client.KinoraParticles::register);
-            MinecraftForge.EVENT_BUS.addListener(com.kinorareforged.client.KinoraCameraShake::clientTick);
-            MinecraftForge.EVENT_BUS.addListener(com.kinorareforged.client.KinoraCameraShake::computeAngles);
             MinecraftForge.EVENT_BUS.addListener(com.kinorareforged.client.KinoraScytheClient::onAttackKey);
         }
     }

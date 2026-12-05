@@ -106,7 +106,7 @@ public final class KinoraRenderers {
 
         @Override
         public void render(PoseStack pose, T entity, BakedGeoModel model, RenderType type, MultiBufferSource buffers, VertexConsumer vertices, float partial, int light, int overlay) {
-            RenderType glow = RenderType.eyes(texture);
+            RenderType glow = org.hp.hpslib.render.vfx.HpsVfxRenderTypes.legacyEyes(texture);
             getRenderer().reRender(model, pose, buffers, entity, glow, buffers.getBuffer(glow), partial, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
         }
     }

@@ -66,6 +66,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+    implementation "org.hp.hpslib:hpslib:${project.hpslib_version}"
     implementation fg.deobf("curse.maven:geckolib-388172:8285794")
     implementation fg.deobf("curse.maven:jei-238222:8778011")
     if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('server') }) {
@@ -81,6 +82,7 @@ tasks.named('processResources', ProcessResources).configure {
             forge_version: project.forge_version,
             forge_version_range: project.forge_version_range,
             loader_version_range: project.loader_version_range,
+            hpslib_version_range: project.hpslib_version_range,
             mod_id: project.mod_id,
             mod_name: project.mod_name,
             mod_license: project.mod_license,
